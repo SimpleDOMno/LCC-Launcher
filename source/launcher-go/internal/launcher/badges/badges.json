@@ -1,0 +1,114 @@
+{
+ "version": 1,
+ "note": "T-1063: badge and tutorial chapter allowlist. Copied from the game's data/achievements.json (id, name, description) and TutorialChapters.REQUIRED_IDS. The server reads this file (next to run_upload_server.py, or HH_BADGES_JSON); the launcher embeds an identical copy (launcher-go/internal/launcher/badges/badges.json); a test keeps them equal.",
+ "chapters": [
+  "basics",
+  "care",
+  "curses",
+  "town"
+ ],
+ "badges": [
+  {
+   "id": "tutorial_graduate",
+   "name": "Tutorial graduate",
+   "description": "Finish every chapter of the tutorial.",
+   "icon": "tutorial_graduate.png"
+  },
+  {
+   "id": "first_day_employee",
+   "name": "First day on the job",
+   "description": "Finish your first day working for Mort.",
+   "icon": "first_day_employee.png"
+  },
+  {
+   "id": "first_night",
+   "name": "First night at the pawn shop",
+   "description": "Make it through your first night at the shop.",
+   "icon": "first_night.png"
+  },
+  {
+   "id": "first_sale",
+   "name": "First sale",
+   "description": "Sell an item to a customer.",
+   "icon": "first_sale.png"
+  },
+  {
+   "id": "haggle_hero",
+   "name": "Haggle hero",
+   "description": "Sell an item for more than the customer first offered.",
+   "icon": "haggle_hero.png"
+  },
+  {
+   "id": "first_repair",
+   "name": "First repair",
+   "description": "Repair an item at the workbench.",
+   "icon": "first_repair.png"
+  },
+  {
+   "id": "spotless",
+   "name": "Spotless",
+   "description": "Bring an item to Mint condition at the workbench.",
+   "icon": "spotless.png"
+  },
+  {
+   "id": "curse_catcher",
+   "name": "Curse catcher",
+   "description": "Contain a curse.",
+   "icon": "curse_catcher.png"
+  },
+  {
+   "id": "soul_jar",
+   "name": "Soul jar",
+   "description": "Extract a curse into a holy container.",
+   "icon": "soul_jar.png"
+  },
+  {
+   "id": "bomb_squad",
+   "name": "Bomb squad",
+   "description": "Defuse a ticking bomb in the water bucket.",
+   "icon": "bomb_squad.png"
+  },
+  {
+   "id": "voodoo_trader",
+   "name": "Voodoo trader",
+   "description": "Sell a curse at the voodoo shop.",
+   "icon": "voodoo_trader.png"
+  },
+  {
+   "id": "going_gone",
+   "name": "Going, going, gone",
+   "description": "Win a lot at the storage auction.",
+   "icon": "going_gone.png"
+  },
+  {
+   "id": "dumpster_diver",
+   "name": "Dumpster diver",
+   "description": "Find something in a dumpster.",
+   "icon": "dumpster_diver.png"
+  },
+  {
+   "id": "first_day_manager",
+   "name": "First day as manager",
+   "description": "Finish your first day running your own shop.",
+   "icon": "first_day_manager.png"
+  },
+  {
+   "id": "shop_owner",
+   "name": "Shop owner",
+   "description": "Buy the shop and make it yours.",
+   "icon": "shop_owner.png"
+  },
+  {
+   "id": "pawn_king",
+   "name": "Pawn King",
+   "description": "Become the Pawn King of the street.",
+   "icon": "pawn_king.png"
+  },
+  {
+   "id": "coop_crew",
+   "name": "Co-op crew",
+   "description": "Finish a day in the shop with friends.",
+   "icon": "coop_crew.png"
+  }
+ ]
+}

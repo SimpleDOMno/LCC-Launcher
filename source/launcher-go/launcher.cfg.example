@@ -1,0 +1,4 @@
+[friends]
+base_url="https://updates.example.com"
+upload_url="https://updates.example.com/friends/upload"
+friend_key=""

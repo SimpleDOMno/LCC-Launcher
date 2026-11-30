@@ -1,0 +1,30 @@
+package launcher
+
+type LauncherText struct {
+	Tagline, Section, FirstRun, Ready, Offline, Error, Playing                             string
+	Checking, Downloading, DownloadFile, Sending, SavedRetry                               string
+	Play, AlmostReady, CheckAgain, OpenNotes, TesterLabel, TesterPending, AllSet, Firewall string
+}
+
+var launcherTexts = map[string]LauncherText{
+	"en":    {"A little shop. A lot of stories.", "LET'S GET THE SHOP READY", "Let's get the shop ready for you.", "Your shop is ready. Bring your friends!", "No connection right now. We will keep trying; you always play the latest version.", "We couldn't get the shop ready. Check your connection and try again.", "The shop is open. Come back here when you finish.", "Checking for a fresh coat of paint…", "Getting the shop ready…", "Getting %s ready…", "Saving your shop notes…", "Your notes are safe and will send next time.", "Play", "Almost ready…", "Check again", "Open notes", "Tester ID: %s", "Tester ID: pending", "All set", "Windows needs one permission before the game can open. Choose Check again to try once more."},
+	"de":    {"Ein kleiner Laden. Viele Geschichten.", "WIR MACHEN DEN LADEN BEREIT", "Wir machen deinen Laden bereit.", "Dein Laden ist bereit. Hol deine Freunde dazu!", "Gerade keine Verbindung. Wir versuchen es weiter; gespielt wird immer die neueste Version.", "Der Laden ist noch nicht bereit. Prüfe die Verbindung und versuche es erneut.", "Der Laden ist geöffnet. Komm nach dem Spielen hierher zurück.", "Wir suchen nach Neuigkeiten…", "Wir machen den Laden bereit…", "Wir machen %s bereit…", "Wir speichern deine Laden-Notizen…", "Deine Notizen sind sicher und werden später gesendet.", "Spielen", "Gleich bereit…", "Erneut prüfen", "Notizen öffnen", "Tester-ID: %s", "Tester-ID: folgt", "Fertig", "Windows braucht eine Berechtigung, bevor das Spiel startet. Wähle Erneut prüfen."},
+	"fr":    {"Une petite boutique, plein d'histoires.", "PRÉPARONS LA BOUTIQUE", "Préparons ta boutique.", "Ta boutique est prête. Invite tes amis !", "Pas de connexion. On réessaie; tu joues toujours la dernière version.", "La boutique n'est pas prête. Vérifie la connexion et réessaie.", "La boutique est ouverte. Reviens ici après ta partie.", "Recherche de nouveautés…", "Préparation de la boutique…", "Préparation de %s…", "Enregistrement des notes…", "Tes notes sont gardées et seront envoyées plus tard.", "Jouer", "Presque prêt…", "Réessayer", "Ouvrir les notes", "ID testeur : %s", "ID testeur : en attente", "Tout est prêt", "Windows doit obtenir une autorisation avant de lancer le jeu. Choisis Réessayer."},
+	"es":    {"Una tiendita, un montón de historias.", "VAMOS A PREPARAR LA TIENDA", "Vamos a preparar tu tienda.", "Tu tienda está lista. ¡Llama a tus amigos!", "No hay conexión. Seguimos intentándolo; siempre juegas la última versión.", "No pudimos preparar la tienda. Revisa la conexión e inténtalo otra vez.", "La tienda está abierta. Vuelve aquí cuando termines.", "Buscando novedades…", "Preparando la tienda…", "Preparando %s…", "Guardando las notas…", "Tus notas están a salvo y se enviarán más tarde.", "Jugar", "Casi lista…", "Volver a comprobar", "Abrir notas", "ID de probador: %s", "ID de probador: pendiente", "Todo listo", "Windows necesita permiso antes de abrir el juego. Elige Volver a comprobar para intentarlo otra vez."},
+	"pt-BR": {"Uma lojinha, muitas histórias.", "VAMOS PREPARAR A LOJA", "Vamos preparar sua loja.", "Sua loja está pronta. Chame seus amigos!", "Sem conexão agora. Vamos tentar de novo; você sempre joga a versão mais recente.", "Não foi possível preparar a loja. Confira a conexão e tente de novo.", "A loja está aberta. Volte aqui quando terminar.", "Procurando novidades…", "Preparando a loja…", "Preparando %s…", "Salvando as anotações…", "Suas anotações estão seguras e serão enviadas depois.", "Jogar", "Quase pronto…", "Tentar de novo", "Abrir anotações", "ID de teste: %s", "ID de teste: aguardando", "Tudo pronto", "O Windows precisa de permissão antes de abrir o jogo. Escolha Tentar de novo."},
+	"ja":    {"小さなお店に、たくさんの物語。", "お店の準備をしよう", "お店を準備しています。", "お店の準備ができました。友だちを呼ぼう！", "今は接続できません。再試行します。常に最新版で遊びます。", "お店を準備できませんでした。接続を確認してもう一度お試しください。", "お店が開きました。遊び終わったらここに戻ってね。", "新しいデータを確認中…", "お店を準備中…", "%s を準備中…", "プレイメモを保存中…", "メモは保存されました。次回に送信します。", "プレイ", "もうすぐ…", "もう一度確認", "メモを開く", "テスター ID: %s", "テスター ID: 準備中", "準備完了", "ゲームを開くには Windows の許可が必要です。もう一度確認を選んでください。"},
+	"ko":    {"작은 가게, 커다란 이야기.", "가게를 준비해요", "가게를 준비하고 있어요.", "가게가 준비됐어요. 친구를 불러요!", "지금은 연결할 수 없어요. 다시 시도할게요. 항상 최신 버전으로 플레이해요.", "가게를 준비하지 못했어요. 연결을 확인하고 다시 시도해 주세요.", "가게가 열렸어요. 플레이가 끝나면 여기로 돌아와요.", "새 소식을 확인하고 있어요…", "가게를 준비하고 있어요…", "%s 준비 중…", "가게 메모를 저장하고 있어요…", "메모를 안전하게 저장했어요. 다음에 전송할게요.", "플레이", "거의 준비됐어요…", "다시 확인", "메모 열기", "테스터 ID: %s", "테스터 ID: 준비 중", "준비 완료", "게임을 열려면 Windows 권한이 필요해요. 다시 확인을 눌러 주세요."},
+	"zh-CN": {"小小店铺，满满故事。", "正在准备店铺", "正在为你准备店铺。", "店铺准备好了。叫上朋友一起玩吧！", "现在无法连接。我们会继续重试；游玩始终使用最新版本。", "店铺准备失败。请检查网络后重试。", "店铺开门啦。玩完后回到这里。", "正在检查更新…", "正在准备店铺…", "正在准备 %s…", "正在保存店铺记录…", "记录已安全保存，下次联网时会发送。", "开始游戏", "快准备好了…", "再次检查", "打开记录", "测试员 ID：%s", "测试员 ID：等待中", "一切就绪", "打开游戏前需要 Windows 权限。请再次检查并重试。"},
+	"ru":    {"Маленькая лавка, большие истории.", "ГОТОВИМ ЛАВКУ", "Готовим для тебя лавку.", "Лавка готова. Зови друзей!", "Нет подключения. Пробуем снова; играть можно только в последней версии.", "Не удалось подготовить лавку. Проверь подключение и попробуй снова.", "Лавка открыта. Возвращайся сюда после игры.", "Проверяем обновления…", "Готовим лавку…", "Готовим %s…", "Сохраняем заметки…", "Заметки сохранены и отправятся при следующем запуске.", "Играть", "Почти готово…", "Проверить снова", "Открыть заметки", "ID тестера: %s", "ID тестера: ожидается", "Готово", "Перед запуском игры Windows нужно разрешение. Нажми «Проверить снова»."},
+}
+
+func TextForLanguage(code string) LauncherText {
+	if text, ok := launcherTexts[code]; ok {
+		return text
+	}
+	return launcherTexts["en"]
+}
+
+func SupportedLauncherLanguages() []string {
+	return []string{"en", "de", "fr", "es", "pt-BR", "ja", "ko", "zh-CN", "ru"}
+}

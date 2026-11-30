@@ -1,0 +1,32 @@
+# T-1305: Hex & Haggle session server with server worlds, as a systemd USER service on any Linux server.
+# Install: docs/tech/dedicated-server.md, section "Install on any Linux server (T-1305)".
+#   mkdir -p ~/.config/systemd/user && cp hexhaggle-worlds.service.example ~/.config/systemd/user/hexhaggle-worlds.service
+#   loginctl enable-linger $USER          # (once, needs sudo on some systems) keeps user services running without a login
+#   systemctl --user daemon-reload && systemctl --user enable --now hexhaggle-worlds
+# Everything machine-specific lives in the environment below and in %h/hexhaggle/data/server-config.json ("worlds" section):
+# nothing in the code names a host, a port or a path.
+[Unit]
+Description=Hex & Haggle session server + online worlds (starts and stops world processes)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/hexhaggle/server
+# The HTTP API (friends, sessions, worlds). Put it behind HTTPS (Tailscale Funnel, Caddy, nginx) for players outside the LAN.
+Environment=FRIENDS_UPLOAD_HOST=127.0.0.1
+Environment=FRIENDS_UPLOAD_PORT=8766
+# friend-keys.json sits next to server-config.json (the data folder); uploads go to their own folder.
+Environment=FRIEND_KEYS_PATH=%h/hexhaggle/data/friend-keys.json
+Environment=FRIENDS_UPLOAD_ROOT=%h/hexhaggle/uploads
+Environment=HH_CHANNEL=production
+ExecStart=/usr/bin/python3 %h/hexhaggle/server/run_upload_server.py
+# On stop every world saves and exits (stop.request), killed after 30 s: give it more than that.
+TimeoutStopSec=60
+KillMode=mixed
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target

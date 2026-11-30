@@ -1,0 +1,15 @@
+[Unit]
+Description=Friends demo-run upload receiver
+After=network.target
+
+[Service]
+Type=simple
+Environment=FRIENDS_UPLOAD_HOST=127.0.0.1
+Environment=FRIENDS_UPLOAD_PORT=8766
+Environment=FRIENDS_REGISTRATION_DAILY_LIMIT=10
+ExecStart=/usr/bin/python3 %h/updates/run_upload_server.py
+Restart=on-failure
+UMask=0077
+
+[Install]
+WantedBy=default.target
