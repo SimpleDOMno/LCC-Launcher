@@ -1,4 +1,6 @@
-# LCC Launcher (working name)
+# LCC-Launcher
+
+Highly customisable game launcher (LCC Launcher is a working name).
 
 A game launcher you can customise deeply, built to be wired into your own game with the help of AI coding agents
 (Claude, Gemini, GPT). It handles launcher self-updates, game and content pack updates with signed manifests,
@@ -31,4 +33,4 @@ updates work, with recommended models and effort levels per AI brand.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Bundled fonts and libraries keep their own licences (Noto under OFL, gioui, godbus).
+MIT (copyright SimpleDOMno), see [LICENSE](LICENSE). Bundled fonts and libraries keep their own licences (Noto under OFL, gioui, godbus).
